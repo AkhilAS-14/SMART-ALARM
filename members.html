@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Manage Members</h1>
+
+<div class="card">
+
+<h3>Registered Members</h3>
+
+<table border="1" cellpadding="10">
+
+<tr>
+    <th>ID</th>
+    <th>Username</th>
+</tr>
+
+{% for member in members %}
+
+<tr>
+    <td>{{ member[0] }}</td>
+    <td>{{ member[1] }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

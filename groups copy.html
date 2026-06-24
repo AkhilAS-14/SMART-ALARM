@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Groups</title>
+</head>
+
+<body>
+
+<h1>Group Management</h1>
+
+<form method="POST">
+
+    Group Name
+
+    <br>
+
+    <input type="text" name="group_name" required>
+
+    <br><br>
+
+    <button type="submit">
+
+        Create Group
+
+    </button>
+
+</form>
+
+<hr>
+
+<h2>Existing Groups</h2>
+
+{% for group in groups %}
+
+<p>
+
+{{ group[0] }} - {{ group[1] }}
+
+</p>
+
+{% endfor %}
+
+<br>
+
+<a href="/dashboard">
+
+Back to Dashboard
+
+</a>
+
+</body>
+
+</html>

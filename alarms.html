@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Manage Alarms</h1>
+
+
+<div class="card">
+
+<form method="POST">
+
+<select name="group_id">
+
+{% for g in groups %}
+
+<option value="{{ g[0] }}">
+{{ g[1] }}
+</option>
+
+{% endfor %}
+
+</select>
+
+
+<input type="time"
+       name="alarm_time"
+       required>
+
+
+<input type="text"
+       name="message"
+       placeholder="Alarm Message"
+       required>
+
+
+<button type="submit">
+
+Set Alarm
+
+</button>
+
+</form>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Active Alarms</h3>
+
+{% for a in alarms %}
+
+<p>
+
+{{ a[1] }}
+
+|
+
+{{ a[2] }}
+
+|
+
+{{ a[3] }}
+
+</p>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>History</h1>
+
+
+<div class="card">
+
+<h3>
+
+System Logs
+
+</h3>
+
+
+{% for h in logs %}
+
+<p>
+
+{{ h[1] }}
+
+|
+
+{{ h[2] }}
+
+|
+
+{{ h[3] }}
+
+</p>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

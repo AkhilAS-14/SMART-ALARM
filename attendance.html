@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Attendance</h1>
+
+
+<div class="card">
+
+<form method="POST">
+
+<select name="group_id">
+
+{% for g in groups %}
+
+<option value="{{ g[0] }}">
+
+{{ g[1] }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+
+<input type="text"
+       name="member_name"
+       placeholder="Member Name"
+       required>
+
+
+<select name="status">
+
+<option>
+
+Present
+
+</option>
+
+<option>
+
+Absent
+
+</option>
+
+</select>
+
+
+<input type="date"
+       name="date"
+       required>
+
+
+<button>
+
+Mark Attendance
+
+</button>
+
+</form>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>
+
+Attendance Records
+
+</h3>
+
+
+{% for r in records %}
+
+<p>
+
+{{ r[1] }}
+
+|
+
+{{ r[2] }}
+
+|
+
+{{ r[3] }}
+
+|
+
+{{ r[4] }}
+
+</p>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}
